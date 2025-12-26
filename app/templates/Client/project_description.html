@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Проект: {{ project.name }}</title>
+  <link rel="stylesheet" href="/static/css/dropdown.css">
+  <link rel="stylesheet" href="/static/css/profile.css">
+  <link rel="stylesheet" href="/static/css/project_description.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">STUDIO</a>
+    <div class="dropdown">
+      <button class="drop-btn">☰</button>
+      <div class="drop-menu drop-menu-left" id="drop-menu">
+        <a href="/">О компании</a>
+        <a href="/select_role">Выбор роли</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="account-btn"><img src="/static/img/icons/icon_person.png" alt="Аккаунт"></button>
+      <div class="drop-menu drop-menu-right" id="account-menu">
+        {% if user %}
+            <div class="account-email">{{ user }}</div>
+            <a href="/profile" class="profile-btn">Профиль</a>
+            <button class="logout-btn">Выйти</button>
+        {% else %}
+            <a href="/register">Регистрация</a>
+            <a href="/login">Войти</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+    <h1> <a href="/projects" class="back-btn"><img class="icon" src="/static/img/icons/icon_back.png" alt="Назад"></a>  Проект: {{ project.name }}</h1>
+
+    <br>
+    <img src="/static/img/works/illustrations.png" class="project_bg">
+    <!-- ACTIONS -->
+    <div class="project-menu">
+        {% if permissions.messages %}
+            <button onclick="location.href='/messages/projects/{{ project.id }}'"><img class="icon" src="/static/img/icons/icon_message.png" alt="Сообщение"></button>
+        {% endif %}
+
+        {% if permissions.contract %}
+            <button onclick="location.href='/project/{{ project.id }}/contracts'"><img class="icon" src="/static/img/icons/icon_sign.png" alt="Контракт"></button>
+        {% endif %}
+
+        {% if permissions.roadmap %}
+            <button onclick="location.href='/project/{{ project.id }}/roadmap'"><img class="icon" src="/static/img/icons/icon_roadmap.png" alt="Дорожная карта"></button>
+        {% endif %}
+
+        {% if permissions.tasks %}
+            <button onclick="location.href='/project/{{ project.id }}/tasks'"><img class="icon" src="/static/img/icons/icon_list.png" alt="Задачи"></button>
+        {% endif %}
+
+        {% if permissions.edit_project %}
+            <button onclick="location.href='/project/{{ project.id }}/edit'"><img class="icon" src="/static/img/icons/icon_edit.png" alt="Изменить проект"></button>
+        {% endif %}
+    </div>
+
+    <!-- INFO -->
+    <div class="profile-main">
+      <div class="project-info">
+        <p>Название проекта:</p>
+        <input type="text" value="{{ project.name }}" readonly>
+
+        <p>Описание:</p>
+        <textarea readonly>{{ project.description }}</textarea>
+
+        <p>Планируемый бюджет:</p>
+        <input type="text" value="{{ project.planned_budget }} {{ project.currency }}" readonly>
+
+        <p>Сроки выполнения:</p>
+        <input type="text" value="{{ project.start_date }} - {{ project.end_date }}" readonly>
+
+        <p>Статус проекта:</p>
+        <input type="text" value="{{ project.status }}" readonly>
+      </div>
+    </div>
+</main>
+
+<script src="/static/js/Authentification/about.js"></script>
+<script src="/static/js/Authentification/navigation.js"></script>
+<script src="/static/js/Client/textarea.js"></script>
+</body>
+</html>

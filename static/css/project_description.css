@@ -1,0 +1,276 @@
+body {
+  font-family: "Russo One", sans-serif;
+  background: url("/static/img/bg_main.png") center / cover no-repeat fixed;
+  color: #fff;
+
+  margin: 0;
+  padding: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  margin: 140px auto 80px;
+  max-width: 1100px;
+  width: calc(100% - 80px);
+}
+
+/* PROJECT */
+.profile-main {
+  padding: 20px 0px 20px 0px;
+  display: block;
+  gap: 24px;
+}
+
+.project-menu {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 10px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+  background-color: #2c2c2c;
+  padding: 10px;
+  border-radius: 15px;
+  width: 100%;
+}
+
+.project-menu button {
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: none;
+  background-color: #2c2c2c;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.project-menu button:hover {
+  background-color: #3a3a3a;
+}
+
+input[readonly],
+textarea[readonly] {
+  background-color: #2c2c2c;
+  color: #fff;
+  border: 1px solid #2c2c2c;
+  resize: none;
+}
+
+textarea {
+  width: 100%;
+}
+
+/* PROJECT INFO */
+.project-info p {
+  margin: 5px 0 2px;
+  font-weight: bold;
+}
+
+.project-info input,
+.project-info textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+}
+
+/* STAGES */
+.stage-card {
+  border-left: 6px solid var(--stage-color, #ccc);
+  margin-bottom: 20px;
+}
+
+.danger-zone {
+  margin-top: 40px;
+  text-align: center;
+}
+
+button.danger-btn {
+  background: #c62828;
+  color: #fff;
+  font-size: 18px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+button.danger-btn:hover {
+  background: #b71c1c;
+  color: #fff;
+  font-size: 18px;
+  padding: 14px 30px;
+  border-radius: 15px;
+}
+
+h1 {
+  width: 100%;
+}
+
+.project_bg {
+  height: 300px;
+  object-fit: cover;
+}
+
+/* TASKS */
+.task {
+  margin: 5px 20px 5px 20px;
+  padding: 10px;
+}
+
+.title_task {
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.bottom_task {
+  display: flex;
+  margin-top: 5px;
+  height: 70px;
+  width: 100vw;
+}
+
+.project-actions button {
+  width: 48.7%;
+}
+
+.project-info input {
+  width: 100%;
+}
+
+.profile-main {
+  width: 100%;
+}
+
+/* INPUTS */
+
+.project-info input,
+.project-info textarea,
+.project-info select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input {
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid #2c2c2c;
+  background-color: #2c2c2c;
+  color: #fff;
+  font-size: 16px;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+  overflow: hidden;
+  min-height: 50px;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid #2c2c2c;
+  background-color: #2c2c2c;
+  color: #fff;
+}
+
+.profile-main button {
+  border-radius: 15px;
+  border: 0 #2b2b2b;
+  margin: 5px;
+  color: #d9d9d9;
+  background-color: #2b2b2b;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.profile-main button:hover {
+  border-radius: 15px;
+  border: 0 #d9d9d9;
+  margin: 5px;
+  color: #2c2c2c;
+  background-color: #d9d9d9;
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+a.back-btn {
+  color: #fff;
+  background-color: #2c2c2c;
+  padding: 10px;
+  border-radius: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 30px;
+}
+
+select {
+  color: #fff;
+  background-color: #2c2c2c;
+  border-radius: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.project-actions button {
+  border-radius: 15px;
+  border: 0 #2b2b2b;
+  margin: 5px;
+  color: #d9d9d9;
+  background-color: #2b2b2b;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.project-actions button:hover {
+  border-radius: 15px;
+  border: 0 #d9d9d9;
+  margin: 5px;
+  color: #2c2c2c;
+  background-color: #d9d9d9;
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.profile-main button:hover {
+  border-radius: 15px;
+  border: 0 #d9d9d9;
+  margin: 5px;
+  color: #2c2c2c;
+  background-color: #d9d9d9;
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.stages button {
+  border-radius: 15px;
+  border: 0 #2b2b2b;
+  margin: 5px;
+  color: #d9d9d9;
+  background-color: #2b2b2b;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.stages button:hover {
+  border-radius: 15px;
+  border: 0 #d9d9d9;
+  margin: 5px;
+  color: #2c2c2c;
+  background-color: #d9d9d9;
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button.danger-btn {
+  color: #d9d9d9;
+  background-color: #b71c1c;
+  height: 70px;
+}

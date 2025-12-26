@@ -1,0 +1,135 @@
+* {
+  box-sizing: border-box;
+  font-family: "Russo One", sans-serif;
+  color: white;
+}
+
+body {
+  background: url("/static/img/bg_main.png") center / cover no-repeat fixed;
+  overflow: hidden;
+}
+
+.content {
+  margin: 0px 0px;
+  max-width: 100%;
+}
+
+.messages-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  height: 100vh;
+}
+
+/*  SIDEBAR  */
+.dialogs {
+  padding: 10vh 1vw 1vw 1vw;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.dialogs input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 16px;
+  color: #2c2c2c;
+}
+
+.dialog {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.unread-dot {
+  width: 10px;
+  height: 10px;
+  background: #5aff5a;
+  border-radius: 50%;
+}
+
+/*  CHAT  */
+.chat {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  padding: 5vh 0px 0px 0px;
+  height: 100vh;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: scroll;
+}
+
+.message {
+  background: #2c2c2c;
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+.author {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.text {
+  font-size: 15px;
+}
+
+.date {
+  font-size: 12px;
+  text-align: right;
+  opacity: 0.6;
+}
+
+button {
+  color: #fff;
+  width: 60px;
+  height: 50px;
+  background-color: #2c2c2c;
+  border: 0;
+  padding: 10px;
+  border-radius: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 20px;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: #d9d9d9;
+  color: #2c2c2c;
+}
+
+/*  SEND  */
+.send-form {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+}
+
+.send-form input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  color: #2c2c2c;
+}
+
+.send-form button {
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Профиль</title>
+  <link rel="stylesheet" href="/static/css/dropdown.css">
+  <link rel="stylesheet" href="/static/css/profile.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">STUDIO</a>
+    <div class="dropdown">
+      <button class="drop-btn">☰</button>
+      <div class="drop-menu drop-menu-left" id="drop-menu">
+        <a href="/">О компании</a>
+        <a href="/select_role">Выбор роли</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="account-btn"><img src="/static/img/icons/icon_person.png" alt="Аккаунт"></button>
+      <div class="drop-menu drop-menu-right" id="account-menu">
+        {% if user %}
+            <div class="account-email">{{ user }}</div>
+            <a href="/profile" class="profile-btn">Профиль</a>
+            <button class="logout-btn">Выйти</button>
+          {% else %}
+            <a href="/register">Регистрация</a>
+            <a href="/login">Войти</a>
+          {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROFILE -->
+<main class="content">
+    <form method="post" action="/profile/update" class="profile-form">
+
+        <!-- BACK -->
+        <div class="profile-back">
+            <a href="/" class="back-btn"><img class="icon" src="/static/img/icons/icon_back.png" alt="Аккаунт"></a>
+            <input type="text" name="last_name" placeholder="Фамилия" value="{{ user_data.last_name }}">
+            <input type="text" name="first_name" placeholder="Имя" value="{{ user_data.first_name }}">
+            <input type="text" name="middle_name" placeholder="Отчество" value="{{ user_data.middle_name }}">
+        </div>
+
+        <!-- MAIN BLOCK -->
+        <div class="profile-main">
+
+            <!-- PHOTO -->
+            <div class="profile-photo">
+            <img src="/static/img/works/3d_models.png" alt="Фото профиля">
+            <button type="button" class="photo-add">+</button>
+            </div>
+
+            <!-- INFO -->
+            <div class="profile-info">
+            <p>Дата рождения:</p>
+            <input type="date" name="birth_date" value="{{ user_data.birth_date }}">
+            <p>Электронная почта:</p>
+            <input type="email" name="email" placeholder="Почта" value="{{ user_data.email }}" readonly>
+            <p>Телефон:</p>
+            <input type="tel" name="phone" placeholder="+1234567890" value="{{ user_data.phone }}" pattern="^\+\d{1,3}\d{4,14}$" title="Введите номер в формате +1234567890">
+            </div>
+
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="profile-password">
+            <h2>Смена пароля:</h2>
+            <input type="password" name="old_password" placeholder="Старый пароль">
+            <input id="password" type="password" name="new_password" placeholder="Новый пароль" minlength="8" maxlength="256">
+            <div id="password-rules">
+              <p><span id="rule-length"></span></p>
+              <p><span id="rule-lower"></span></p>
+              <p><span id="rule-upper"></span></p>
+              <p><span id="rule-number"></span></p>
+              <p><span id="rule-symbol"></span></p>
+            </div>
+            <input type="password" name="new_password_repeat" placeholder="Повторите новый пароль">
+        </div>
+
+        {% if executor_data %}
+        <div class="executor-block">
+            <h2>Расчётные данные:</h2>
+            <p>Расчётный счёт:</p>
+            <input value="{{ executor_data.account_number }}" readonly> </input>
+            <p>Банк:</p>
+            <input value="{{ executor_data.bank_name }}" readonly> </input>
+            <p>БИК:</p>
+            <input value="{{ executor_data.bik }}" readonly> </input>
+            <p>Корр. счёт:</p>
+            <input value="{{ executor_data.corr_account }}" readonly> </input>
+            <p>ИНН:</p>
+            <input value="{{ executor_data.inn }}" readonly> </input>
+            <p>СНИЛС:</p>
+            <input value="{{ executor_data.snils }}" readonly> </input>
+            <p>Оклад:</p>
+            <input value="{{ executor_data.salary }}" readonly> </input>
+            <p>Почасовая ставка:</p>
+            <input value="{{ executor_data.hourly_rate }}" readonly> </input>
+
+            <h2>Рабочие данные:</h2>
+            <div class="executor-buttons">
+                {% if executor_data.contract_path %}
+                    <a href="{{ executor_data.contract_path }}" target="_blank" class="btn">Показать контракт</a>
+                {% endif %}
+                <button type="button" class="btn">Показать статистику</button>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- ACTIONS -->
+        <div class="profile-actions">
+            <button type="submit">Сохранить</button>
+            <button type="button" onclick="window.location.href='/'">Отмена</button>
+        </div>
+
+    </form>
+</main>
+</body>
+<script src="/static/js/Authentification/about.js"></script>
+<script src="/static/js/Authentification/navigation.js"></script>
+<script src="/static/js/Authentification/profile.js"></script>
+</html>

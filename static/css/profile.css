@@ -1,0 +1,197 @@
+body {
+  font-family: "Russo One", sans-serif;
+  background: url("/static/img/bg_main.png") center / cover no-repeat fixed;
+  color: #fff;
+
+  margin: 0;
+  padding: 0;
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+  margin: 140px auto 80px;
+  max-width: 1100px;
+  width: calc(100% - 80px);
+}
+
+.profile-form {
+  width: 100%;
+  max-width: 100%;
+  min-width: 50%;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* BACK */
+div.profile-back {
+  display: flex;
+  justify-content: space-between;
+}
+
+.profile-back .back-btn {
+  color: #fff;
+  background-color: #2c2c2c;
+  padding: 10px;
+  border-radius: 15px;
+  text-decoration: none;
+  font-size: 30px;
+}
+
+.profile-back input {
+  width: 30%;
+  font-size: 30px;
+}
+
+/* MAIN */
+.profile-main {
+  padding: 20px 0px 20px 0px;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 24px;
+}
+
+.project-main {
+  padding: 20px 0px 20px 0px;
+  gap: 24px;
+}
+
+/* PHOTO */
+.profile-photo {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-add {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  font-size: 40px;
+  background: #2c2c2c;
+}
+
+/* INFO */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-password {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* INPUT */
+.profile-actions button {
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid #d9d9d9;
+  background-color: #d9d9d9;
+  color: #2b2b2b;
+  font-size: 16px;
+  width: 50%;
+}
+
+.profile-actions button:hover {
+  border-color: #2b2b2b;
+  background-color: #2b2b2b;
+  color: #d9d9d9;
+}
+
+input {
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid #2c2c2c;
+  background-color: #2c2c2c;
+  color: #fff;
+  font-size: 16px;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+  overflow: hidden;
+  min-height: 50px;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid #2c2c2c;
+  background-color: #2c2c2c;
+  color: #fff;
+}
+
+/* EXECUTOR */
+.executor-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.executor-block p {
+  margin: 0;
+}
+
+.executor-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.executor-buttons .btn {
+  padding: 10px;
+  border-radius: 15px;
+  border: none;
+  background-color: #d9d9d9;
+  color: #2c2c2c;
+  cursor: pointer;
+  text-decoration: none;
+  width: 49%;
+}
+
+.executor-buttons .btn:hover {
+  border-color: #2b2b2b;
+  background-color: #2b2b2b;
+  color: #d9d9d9;
+}
+
+select {
+  color: #fff;
+  background-color: #2c2c2c;
+  padding: 10px;
+  border-radius: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 16px;
+}

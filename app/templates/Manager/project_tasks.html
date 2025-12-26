@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задачи проекта</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/dropdown.css">
+  <link rel="stylesheet" href="/static/css/tasks.css">
+</head>
+<body data-role="{{ role }}">
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">STUDIO</a>
+    <div class="dropdown">
+      <button class="drop-btn">☰</button>
+      <div class="drop-menu drop-menu-left" id="drop-menu">
+        <a href="/">О компании</a>
+        <a href="/select_role">Выбор роли</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="account-btn">
+        <img src="/static/img/icons/icon_person.png">
+      </button>
+      <div class="drop-menu drop-menu-right">
+        <div class="account-email">{{ user }}</div>
+        <a href="/profile">Профиль</a>
+        <button class="logout-btn">Выйти</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<main class="content">
+  
+  <h1><a href="/project/{{ project_id }}" class="back-btn"><img class="icon" src="/static/img/icons/icon_back.png" alt="Аккаунт"></a> Выбор задачи — {{ project_name }}</h1>
+
+  <!-- SEARCH -->
+  <div class="task-search">
+  <input type="text" id="taskSearch" placeholder="Поиск задачи...">
+  <button id="taskSearchBtn"><img src="/static/img/icons/icon_search.png" class="icon"></button>
+  </div>
+
+  {% for stage in stages %}
+    <section class="stage-block">
+      <h2>{{ stage.name }}
+        <button class="stage-toggle">▾</button>
+      </h2>
+      
+      <div class="stage-content">
+        <!-- CURRENT TASKS -->
+         <h3 class="group-title">
+            Текущие задачи
+            <button class="group-toggle">▾</button>
+        </h3>
+        <div class="task-grid">
+        {% for task in stage.current_tasks %}
+            <div class="task-card" data-task-id="{{ task.id }}">
+            <div class="task-header">
+                <span class="task-title">{{ task.title }}</span>
+                <button class="toggle-btn">▾</button>
+            </div>
+
+            <p class="task-short">{{ task.description[:120] }}...</p>
+
+            <div class="task-details hidden">
+                <p>{{ task.description }}</p>
+            </div>
+
+            <div class="task-footer">
+              <div class="task-statuses">
+                <span class="status">{{ task.status }}</span>
+                <span class="priority">{{ task.priority }}</span>
+                <span class="deadline">{{ task.deadline }}</span>
+              </div>
+              <div class="task-buttons">
+                <button class="settings-btn">
+                    <img src="/static/img/icons/icon_settings.png" alt="Настройки" class="icon">
+                </button>
+                <button class="message-btn" onclick="location.href='/messages/tasks/{{ task.id }}'">
+                <img src="/static/img/icons/icon_message.png" alt="Сообщения" class="icon">
+                </button>
+              </div>
+            </div>
+            </div>
+        {% endfor %}
+        </div>
+
+        <!-- DONE TASKS -->
+         <h3 class="group-title">
+            Выполненные задачи
+            <button class="group-toggle">▾</button>
+        </h3>
+        <div class="task-grid">
+        {% for task in stage.done_tasks %}
+            <div class="task-card done" data-task-id="{{ task.id }}">
+            <span class="task-title">{{ task.title }}</span>
+              <div class="task-footer">
+              <div class="task-buttons">
+                <button class="settings-btn">
+                    <img src="/static/img/icons/icon_settings.png" alt="Настройки" class="icon">
+                </button>
+              </div>
+            </div>
+            </div>
+        {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endfor %}
+</main>
+
+<!-- SETTINGS -->
+<div id="taskSettingsModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Настройки задачи</h2>
+      <button class="close-modal">×</button>
+    </div>
+
+    <form id="taskSettingsForm" class="modal-form">
+      <input type="hidden" id="modalTaskId" name="task_id">
+
+      <div class="form-group">
+        <label for="modalTitle">Название задачи</label>
+        <input type="text" id="modalTitle" name="title" required>
+      </div>
+
+      <div class="form-group">
+        <label for="modalDescription">Описание</label>
+        <textarea id="modalDescription" name="description" rows="5"></textarea>
+      </div>
+
+      <div class="form-group form-row">
+        <div>
+          <label for="modalPlannedHours">Плановые часы</label>
+          <input type="number" id="modalPlannedHours" name="planned_hours" min="0.5" step="0.5" required>
+        </div>
+        <div>
+          <label for="modalRating">Оценка (1–5)</label>
+          <select id="modalRating" name="rating">
+            <option value="">Не оценено</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="modalStatus">Статус</label>
+        <select id="modalStatus" name="status">
+          <option value="Новая">Новая</option>
+          <option value="В разработке">В разработке</option>
+          <option value="Приостановлена">Приостановлена</option>
+          <option value="На обзоре">На обзоре</option>
+          <option value="Сделана">Сделана</option>
+          <option value="Отклонена">Отклонена</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="modalExecutors">Исполнители</label>
+        <select id="modalExecutors" name="executors" multiple size="6"></select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="openMessagesBtn" class="btn btn-messages">
+          Сообщения
+        </button>
+        <button type="submit" class="btn btn-save">Сохранить</button>
+        <button type="button" class="btn btn-cancel">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+<script>
+  document.querySelectorAll(".toggle-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".task-card")
+        .querySelector(".task-details")
+        .classList.toggle("hidden");
+    });
+  });
+
+  document.getElementById("taskSearch").addEventListener("input", e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll(".task-card").forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(q)
+        ? "block"
+        : "none";
+    });
+  });
+</script>
+<script src="/static/js/Authentification/navigation.js"></script>
+<script src="/static/js/Manager/tasks.js"></script>
+</body>
+</html>

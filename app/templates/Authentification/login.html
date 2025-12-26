@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+
+<div class="page">
+
+  <div class="auth-card">
+
+    <!-- HEADER -->
+    <div class="auth-header">
+      <a href="/" class="icon-btn left">←</a>
+      <div class="title">Вход</div>
+      <a href="/register" class="icon-btn right">↻</a>
+    </div>
+
+    <!-- BODY -->
+    <form id="form" class="auth-body">
+      <input
+        name="email"
+        type="email"
+        placeholder="Почта"
+        required
+      >
+
+      <input
+        name="password"
+        type="password"
+        placeholder="Пароль"
+        required
+      >
+
+      <button type="submit">Войти</button>
+    </form>
+
+  </div>
+
+</div>
+
+<script src="/static/js/Authentification/login.js"></script>
+</body>
+</html>

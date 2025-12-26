@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+  font-family: "Russo One", sans-serif;
+  color: white;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("/static/img/bg_main.png") center / cover no-repeat;
+}
+
+.page {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-card {
+  width: 360px;
+  background: url("/static/img/bg_1.png") center / cover no-repeat;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* HEADER */
+.auth-header {
+  background: #555a63;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.icon-btn {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  width: 32px;
+  text-align: center;
+}
+
+/* BODY */
+.auth-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-body input {
+  padding: 12px;
+  border-radius: 15px;
+  border: 1px solid #3e3f41;
+  background-color: #3e3f41;
+  font-size: 14px;
+}
+
+.auth-body button {
+  padding: 12px;
+  border-radius: 15px;
+  border: none;
+  background: #656b77;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-body button:hover {
+  background: #8890a0;
+}
+
+span {
+  font-size: 14px;
+  color: white;
+}

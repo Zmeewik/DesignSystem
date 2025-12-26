@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Сообщения</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/dropdown.css">
+  <link rel="stylesheet" href="/static/css/messages.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">STUDIO</a>
+    <div class="dropdown">
+      <button class="drop-btn">☰</button>
+      <div class="drop-menu drop-menu-left" id="drop-menu">
+        <a href="/">О компании</a>
+        <a href="/select_role">Выбор роли</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="account-btn"><img src="/static/img/icons/icon_person.png" alt="Аккаунт"></button>
+      <div class="drop-menu drop-menu-right" id="account-menu">
+        {% if user %}
+            <div class="account-email">{{ user }}</div>
+            <a href="/profile" class="profile-btn">Профиль</a>
+            <button class="logout-btn">Выйти</button>
+          {% else %}
+            <a href="/register">Регистрация</a>
+            <a href="/login">Войти</a>
+          {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="content messages-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dialogs">
+    <input type="text" id="chatSearch" placeholder="Поиск чатов...">
+
+    {% for d in dialogs %}
+      <div class="dialog">
+        <span class="dialog-title">
+          {{ d[1] }} #{{ d[0] }}
+        </span>
+        <span class="unread-dot"></span>
+      </div>
+    {% endfor %}
+  </aside>
+
+  <!-- CHAT -->
+  <section class="chat">
+
+    <div class="chat-header">
+      <a href="javascript:history.back()" class="back-btn"><img class="icon" src="/static/img/icons/icon_back.png" alt="Аккаунт"></a>
+      <button onclick="location.reload()">⟳</button>
+    </div>
+
+    <div class="messages">
+      {% for m in messages %}
+        <div class="message">
+          <div class="author">
+            {{ m[2] }} {{ m[3] }} <span>({{ m[4] or "—" }})</span>
+          </div>
+          <div class="text">{{ m[0] }}</div>
+          <div class="date">
+            {{ m[1] or "—" }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <form method="post" action="/messages/send" class="send-form">
+      <input type="hidden" name="object_id" value="{{ object_id }}">
+      <input type="hidden" name="object_type" value="{{ object_type }}">
+      <input type="text" name="text" placeholder="Введите сообщение..." maxlength="500">
+      <button type="button" disabled><img class="icon" src="/static/img/icons/icon_pin.png" alt="Аккаунт"></button>
+      <button type="submit">➤</button>
+    </form>
+
+  </section>
+</main>
+
+<script src="/static/js/Manager/messages.js"></script>
+<script src="/static/js/Authentification/navigation.js"></script>
+</body>
+</html>

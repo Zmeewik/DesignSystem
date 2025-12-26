@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body>
+
+<div class="page">
+
+  <div class="auth-card">
+
+    <!-- HEADER -->
+    <div class="auth-header">
+      <a href="/" class="icon-btn left">←</a>
+      <div class="title">Регистрация</div>
+      <a href="/login" class="icon-btn right">↻</a>
+    </div>
+
+    <!-- BODY -->
+    <form id="form" class="auth-body">
+      <input
+        name="email"
+        type="email"
+        minlength="1"
+        maxlength="254"
+        placeholder="Почта"
+        required
+      >
+
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Пароль"
+        minlength="8"
+        maxlength="256"
+        required
+        title="Пароль должен быть минимум 8 символов, содержать хотя бы одну цифру, одну заглавную и одну строчную букву, а также один спецсимвол"
+      />
+      <div id="password-rules">
+      <p><span id="rule-length"></span></p>
+      <p><span id="rule-lower"></span></p>
+      <p><span id="rule-upper"></span></p>
+      <p><span id="rule-number"></span></p>
+      <p><span id="rule-symbol"></span></p>
+    </div>
+      <button id="submit-btn" type="submit">Далее</button>
+    </form>
+
+  </div>
+
+</div>
+
+<script src="/static/js/Authentification/register.js"></script>
+</body>
+</html>

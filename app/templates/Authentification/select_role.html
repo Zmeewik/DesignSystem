@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Выбор роли</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/dropdown.css">
+  <link rel="stylesheet" href="/static/css/about.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">STUDIO</a>
+    <div class="dropdown">
+      <button class="drop-btn">☰</button>
+      <div class="drop-menu drop-menu-left" id="drop-menu">
+        <a href="/">О компании</a>
+        <a href="/select_role">Выбор роли</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="account-btn"><img src="/static/img/icons/icon_person.png" alt="Аккаунт"></button>
+      <div class="drop-menu drop-menu-right" id="account-menu">
+        {% if user %}
+            <div class="account-email">{{ user }}</div>
+            <a href="/profile" class="profile-btn">Профиль</a>
+            <button class="logout-btn">Выйти</button>
+        {% else %}
+            <a href="/register">Регистрация</a>
+            <a href="/login">Войти</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<main class="content">
+  <h1>Выберите роль</h1>
+  <br>
+  <div class="grid">
+    {% for role in roles %}
+      <div class="card {{ role.name }}"
+          onclick="location.href='/select_role/{{ role.id }}'">
+          <span class="card-title">{{ role.name }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</main>
+
+<script src="/static/js/Authentification/about.js"></script>
+<script src="/static/js/Authentification/navigation.js"></script>
+</body>
+</html>

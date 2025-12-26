@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Проект: {{ project.name }}</title>
+
+  <link rel="stylesheet" href="/static/css/dropdown.css">
+  <link rel="stylesheet" href="/static/css/project_description.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">STUDIO</a>
+    <div class="dropdown">
+      <button class="drop-btn">☰</button>
+      <div class="drop-menu drop-menu-left" id="drop-menu">
+        <a href="/">О компании</a>
+        <a href="/select_role">Выбор роли</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="account-btn">
+        <img src="/static/img/icons/icon_person.png" alt="Аккаунт">
+      </button>
+      <div class="drop-menu drop-menu-right">
+        <div class="account-email">{{ user }}</div>
+        <a href="/profile">Профиль</a>
+        <button class="logout-btn">Выйти</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="content" data-project-id="{{ project.id }}"
+      data-executor-roles='{{ executor_roles | tojson | safe }}'
+      data-executors='{{ executors | tojson | safe }}'
+      data-original-project='{{ originalProjectData | safe }}'>
+      
+  <h1><a href="/project/{{ project.id }}" class="back-btn"><img class="icon" src="/static/img/icons/icon_back.png" alt="Аккаунт"></a> Проект: {{ project.name }}</h1>
+
+  <br>
+  <img src="/static/img/works/illustrations.png" class="project_bg">
+
+  <!-- PROJECT INFO -->
+  <div class="profile-main">
+    <div class="project-info">
+      <p>Название проекта:</p>
+      <input type="text" value="{{ project.name }}" data-project-field="name" required>
+
+      <p>Описание:</p>
+      <textarea data-project-field="description">{{ project.description }}</textarea>
+
+      <p>Планируемый бюджет:</p>
+      <input type="text"
+             value="{{ project.planned_budget }}"
+             data-project-field="planned_budget"
+             required>
+
+      <p>Сроки выполнения:</p>
+      <input type="date"
+             value="{{ project.start_date }}"
+             data-project-field="dates">
+      <input type="date"
+             value="{{ project.end_date }}"
+             data-project-field="dates">
+
+      <p>Статус проекта:</p>
+      <select data-project-field="status" id="projectStatus">
+        {% set statuses = ["Отменён", "Ожидает подтверждения", "В работе", "Ожидает оплаты", "Приостановлен", "Завершен", "Шаблон"] %}
+        {% for s in statuses %}
+          <option value="{{ s }}" {% if project.status == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <!-- STAGES -->
+  <h2>Этапы проекта</h2>
+
+  <div class="stages" id="stages-container">
+    {% for stage in stages %}
+    <div class="stage-card"
+        data-stage-id="{{ stage.id }}"
+        data-stage-color="{{ stage.color }}">
+
+      <div class="stage-header">
+        <input value="{{ stage.name }}" data-stage-field="name">
+        <input type="date" value="{{ stage.start_date }}" data-stage-field="start_date">
+        <input type="date" value="{{ stage.end_date }}" data-stage-field="end_date">
+        <input type="number" value="{{ stage.sort_order }}" data-stage-field="sort_order">
+        <input type="color" value="{{ stage.color }}" data-stage-field="color">
+
+        <button class="delete-stage-btn"
+                data-stage-id="{{ stage.id }}">✕</button>
+      </div>
+
+      <div class="tasks">
+        
+      </div>
+      <button class="add-task-btn"data-stage-id="{{ stage.id }}">+ Добавить задачу</button>
+    </div>
+    {% endfor %}
+    <button id="add-stage-btn">+ Добавить этап</button>
+  </div>
+
+
+   <!-- ACTIONS -->
+  <div class="project-actions">
+    <button id="save-project-btn">Сохранить</button>
+    <button id="cancel-project-btn">Отмена</button>
+  </div>
+
+  <div class="project-actions danger-zone">
+  <button id="delete-project-btn" class="danger-btn">
+    Удалить проект
+  </button>
+</div>
+</main>
+<script>
+  window.originalProjectData = {{ stages | tojson | safe }};
+</script>
+<script src="/static/js/Manager/project_edit.js"></script>
+<script src="/static/js/Authentification/navigation.js"></script>
+<script src="/static/js/Client/textarea.js"></script>
+</body>
+</html>

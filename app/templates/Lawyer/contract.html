@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Контракт</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/dropdown.css">
+  <link rel="stylesheet" href="/static/css/contract.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">STUDIO</a>
+    <div class="dropdown">
+      <button class="drop-btn">☰</button>
+      <div class="drop-menu drop-menu-left" id="drop-menu">
+        <a href="/">О компании</a>
+        <a href="/select_role">Выбор роли</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="account-btn"><img src="/static/img/icons/icon_person.png" alt="Аккаунт"></button>
+      <div class="drop-menu drop-menu-right" id="account-menu">
+        {% if user %}
+            <div class="account-email">{{ user }}</div>
+            <a href="/profile" class="profile-btn">Профиль</a>
+            <button class="logout-btn">Выйти</button>
+          {% else %}
+            <a href="/register">Регистрация</a>
+            <a href="/login">Войти</a>
+          {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTRACT -->
+<main class="content">
+
+  <h1>
+    <a href="/project/{{ project_id }}" class="back-btn"><img class="icon" src="/static/img/icons/icon_back.png" alt="Аккаунт"></a>
+    Контракт — {{ project_name }}
+  </h1>
+
+  <!-- ACTIONS -->
+  <div class="project-menu">
+      <a href="/messages/contracts/{{ contract_id }}"><img class="icon" src="/static/img/icons/icon_message.png" alt="Сообщение"></a>
+      <button disabled><img class="icon" src="/static/img/icons/icon_sign.png" alt="Подписать"></button>
+      <a href="/project/{{ project_id }}/contracts/download"><img class="icon" src="/static/img/icons/icon_download.png" alt="Скачать"></a>
+      {% if role != "Менеджер" %}
+        <button form="contractForm" type="submit" class="save-btn"><img class="icon" src="/static/img/icons/icon_upload.png" alt="Скачать"></button>
+      {% endif %}
+  </div>
+
+  <!-- CONTRACT FORM -->
+  <form id="contractForm" method="post" action="/project/{{ project_id }}/contracts/save">
+    <textarea
+      name="text"
+      class="contract-text"
+      {% if role == "Менеджер" %}readonly{% endif %}
+    >{% if text %}{{ text }}{% endif %}</textarea>
+
+
+  </form>
+
+</main>
+
+<script src="/static/js/Authentification/navigation.js"></script>
+</body>
+</html>

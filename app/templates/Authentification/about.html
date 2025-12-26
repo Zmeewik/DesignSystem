@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Студия</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/about.css">
+  <link rel="stylesheet" href="/static/css/dropdown.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">STUDIO</a>
+    <div class="dropdown">
+      <button class="drop-btn">☰</button>
+      <div class="drop-menu drop-menu-left" id="drop-menu">
+        <a href="/">О компании</a>
+        <a href="/select_role">Выбор роли</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="account-btn"><img src="/static/img/icons/icon_person.png" alt="Аккаунт"></button>
+      <div class="drop-menu drop-menu-right" id="account-menu">
+        {% if user %}
+            <div class="account-email">{{ user }}</div>
+            <a href="/profile" class="profile-btn">Профиль</a>
+            <button class="logout-btn">Выйти</button>
+          {% else %}
+            <a href="/register">Регистрация</a>
+            <a href="/login">Войти</a>
+          {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENT -->
+<main class="content">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="projects">Проекты</button>
+    <button class="tab" data-tab="partners">Партнёры</button>
+    <button class="tab" data-tab="about">О нас</button>
+  </div>
+
+  <!-- PROJECTS -->
+  <section class="tab-content active" id="projects">
+    <div class="grid">
+      <div class="card tall" style="background-image:url('/static/img/works/3d_models.png')">
+        <span class="card-title">3D модели</span>
+      </div>
+      <div class="card" style="background-image:url('/static/img/works/illustrations.png')">
+        <span class="card-title">Иллюстрации</span>
+      </div>
+      <div class="card" style="background-image:url('/static/img/works/2d.png')">
+        <span class="card-title">2D анимация</span>
+      </div>
+      <div class="card tall" style="background-image:url('/static/img/works/logos.png')">
+        <span class="card-title">Логотипы</span>
+      </div>
+      <div class="card" style="background-image:url('/static/img/works/posters.png')">
+        <span class="card-title">Постеры</span>
+      </div>
+      <div class="card tall" style="background-image:url('/static/img/works/3d_animation.png')">
+        <span class="card-title">3D анимация</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="tab-content" id="partners">
+    <div class="partners">
+      <div class="partner">Партнёр 1</div>
+      <div class="partner">Партнёр 2</div>
+      <div class="partner">Партнёр 3</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="tab-content" id="about">
+      <p>Наша компания занимается созданием крутого контента: 3D модели, анимации, постеры, логотипы и многое другое.
+      Мы стремимся соединять креатив и технологии, чтобы создавать уникальные визуальные решения для наших клиентов.
+      Свяжитесь с нами для сотрудничества и воплощения ваших идей в жизнь!</p>
+  </section>
+
+</main>
+
+<script src="/static/js/Authentification/about.js"></script>
+<script src="/static/js/Authentification/navigation.js"></script>
+</body>
+</html>
